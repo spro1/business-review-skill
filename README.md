@@ -13,7 +13,7 @@ and writes a clean HTML or PDF report. In English or Korean.
 
 **English** | [한국어](README.ko.md)
 
-<img src="docs/preview-en.png" alt="Report layout" width="720">
+<img src="docs/preview-en.png" alt="Example report" width="720">
 
 </div>
 
@@ -46,6 +46,15 @@ A single self-contained HTML file (no external assets), optionally converted to 
 | 11 | Sources | Numbered, with URL and date checked |
 
 **The 12 criteria:** problem, customer, market size and growth, timing, competition and differentiation, defensibility, revenue model, unit economics, distribution, execution fit, legal and constraints, risk and downside.
+
+## Example report
+
+A full review of a common side-business idea in Korea: opening an unmanned ice cream discount store while employed. The verdict is No-go for a new store, with a takeover variant that could work.
+
+- English: [PDF](examples/business-review-unmanned-ice-cream-store-20261129-en.pdf) · [HTML](examples/business-review-unmanned-ice-cream-store-20261129-en.html)
+- Korean: [PDF](examples/business-review-unmanned-ice-cream-store-20261129-ko.pdf) · [HTML](examples/business-review-unmanned-ice-cream-store-20261129-ko.html)
+
+The goal and capital in the example were assumed for illustration; the market data comes from the sources listed at the end of the report, checked on 2026-11-29.
 
 ## Install
 

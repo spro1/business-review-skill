@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무인 아이스크림 할인점 사업성 검토</title>
+<style>
+  :root{
+    --ink:#121826; --slate:#566070; --faint:#8a93a1; --rule:#d8dde5; --wash:#f3f5f8; --paper:#fff;
+    --go:#0f7b4f; --cond:#b26a00; --nogo:#c4281c;
+    --v:var(--cond);
+  }
+  body.v-go{--v:var(--go)} body.v-cond{--v:var(--cond)} body.v-nogo{--v:var(--nogo)}
+
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body{margin:0; background:var(--wash); color:var(--ink);
+    font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere;
+    font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased}
+  .sheet{max-width:900px; margin:32px auto; background:var(--paper); padding:56px 64px 48px;
+    border-top:6px solid var(--ink)}
+
+  /* 머리 */
+  .head{display:flex; justify-content:space-between; align-items:flex-start; gap:32px}
+  .kind{font-size:13px; font-weight:600; color:var(--slate); margin:0 0 10px}
+  h1{font-size:34px; line-height:1.25; font-weight:800; letter-spacing:-.025em; margin:0; max-width:16em}
+  .stamp{flex:none; margin-top:4px; transform:rotate(-5deg); color:var(--v);
+    border:3px solid currentColor; border-radius:6px; padding:3px; opacity:.92}
+  .stamp span{display:block; border:1px solid currentColor; border-radius:3px;
+    padding:6px 18px 7px; font-size:26px; font-weight:900; letter-spacing:.04em; line-height:1.2; white-space:nowrap}
+
+  .basis{display:grid; grid-template-columns:auto 1fr 1fr 1.4fr; gap:0 28px; margin:36px 0 0;
+    padding:14px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--rule)}
+  .basis dt{font-size:12px; font-weight:600; color:var(--slate)}
+  .basis dd{margin:2px 0 0; font-size:13.5px; line-height:1.5}
+
+  /* 섹션 */
+  section{margin-top:44px}
+  h2{display:flex; align-items:baseline; gap:10px; font-size:19px; font-weight:800; letter-spacing:-.015em;
+    margin:0 0 14px; break-after:avoid}
+  h2 i{font-style:normal; font-size:13px; font-weight:600; color:var(--faint); min-width:1.2em}
+  p{margin:8px 0; max-width:44em}
+  .note{font-size:13.5px; color:var(--slate)}
+  sup a{color:var(--slate); text-decoration:none; font-size:11px; padding:0 1px}
+
+  /* 판정 */
+  .verdict{border-top:3px solid var(--v); background:var(--wash); padding:20px 24px 6px; break-inside:avoid}
+  .verdict .why{font-size:17px; line-height:1.65; font-weight:500; margin:0; max-width:none}
+  .two{display:grid; grid-template-columns:1fr 1fr; margin-top:18px; border-top:1px solid var(--rule)}
+  .two div{padding:12px 20px 14px 0}
+  .two div + div{padding-left:20px; border-left:1px solid var(--rule)}
+  .two b{display:block; font-size:12px; font-weight:600; color:var(--slate); margin-bottom:2px}
+
+  /* 표 */
+  .scroll{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.55}
+  th{font-size:12px; font-weight:600; color:var(--slate); text-align:left; white-space:nowrap;
+    padding:0 14px 7px 0; border-bottom:1px solid var(--ink)}
+  td{padding:10px 14px 10px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+  th:last-child, td:last-child{padding-right:0}
+  tr{break-inside:avoid}
+  td.k{font-weight:700; white-space:nowrap}
+  td.n{white-space:nowrap}
+  td.r, th.r{text-align:right}
+  tr.weak td.k{color:var(--nogo)}
+
+  .pips{--n:3; --c:var(--ink); display:inline-block; width:70px; height:8px; margin-right:8px; vertical-align:baseline;
+    background:linear-gradient(to right, var(--c) calc(var(--n) * 20%), var(--rule) 0);
+    -webkit-mask:repeating-linear-gradient(to right, #000 0 12px, transparent 12px 14.5px);
+            mask:repeating-linear-gradient(to right, #000 0 12px, transparent 12px 14.5px)}
+  .pips.s1{--n:1; --c:var(--nogo)} .pips.s2{--n:2; --c:var(--nogo)} .pips.s3{--n:3} .pips.s4{--n:4} .pips.s5{--n:5}
+
+  .g{font-size:12px; font-weight:700; white-space:nowrap}
+  .g::before{content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:1px; border:1.5px solid currentColor}
+  .g.fact{color:var(--ink)} .g.fact::before{background:currentColor}
+  .g.est{color:var(--slate)} .g.est::before{background:linear-gradient(to right, currentColor 50%, transparent 0)}
+  .g.asm{color:var(--cond)}
+  .legend{display:flex; flex-wrap:wrap; gap:4px 18px; margin:10px 0 0; font-size:12px; color:var(--slate)}
+
+  .sub{font-size:13px; font-weight:700; margin:22px 0 8px; break-after:avoid}
+  .st{font-size:12px; font-weight:700; white-space:nowrap}
+  .st.done{color:var(--go)} .st.todo{color:var(--ink)} .st.ask{color:var(--cond)}
+  /* 시장 크기 */
+  .formula{font-size:15px; font-weight:600; padding:12px 16px; background:var(--wash); border-left:3px solid var(--ink); margin:0 0 4px; max-width:none}
+  .formula small{display:block; font-size:12.5px; font-weight:400; color:var(--slate); margin-top:2px}
+  .cases{display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--rule); break-inside:avoid}
+  .cases div{padding:16px 20px 14px 0}
+  .cases div + div{padding-left:20px; border-left:1px solid var(--rule)}
+  .cases b{display:block; font-size:12px; font-weight:600; color:var(--slate)}
+  .cases strong{display:block; font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--slate)}
+  .cases .base strong{color:var(--ink)}
+  .cases span{display:block; font-size:13px; line-height:1.5; color:var(--slate)}
+
+  /* 중단 기준 */
+  .stop{border-left:3px solid var(--nogo); padding:2px 0 2px 18px}
+  .stop p:first-child{font-size:16px; font-weight:700}
+
+  /* 출처 */
+  .sources{margin:0; padding-left:1.6em; font-size:12.5px; line-height:1.6; color:var(--slate)}
+  .sources li{margin:3px 0; padding-left:2px}
+  .sources a{color:var(--ink); word-break:break-all}
+  a:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+
+  footer{margin-top:48px; padding-top:12px; border-top:1px solid var(--ink); font-size:12px; line-height:1.6; color:var(--faint)}
+
+  @media (max-width:720px){
+    .sheet{margin:0; padding:32px 20px}
+    h1{font-size:26px}
+    .head{flex-direction:column-reverse; gap:16px}
+    .stamp span{font-size:20px}
+    .basis{grid-template-columns:1fr 1fr; gap:12px 20px}
+    .two, .cases{grid-template-columns:1fr}
+    .two div + div, .cases div + div{padding-left:0; border-left:0; border-top:1px solid var(--rule)}
+    table{min-width:560px}
+  }
+  @page{size:A4; margin:16mm 15mm 15mm}
+  @media print{
+    body{background:none; font-size:10.5pt}
+    .sheet{max-width:none; margin:0; padding:0; border-top:0}
+    h1{font-size:24pt} section{margin-top:26pt}
+    a{color:inherit}
+  }
+</style>
+</head>
+<body class="v-nogo">
+<div class="sheet">
+
+<header>
+  <div class="head">
+    <div>
+      <p class="kind">사업성 검토 보고서 · 예시</p>
+      <h1>직장인 부업으로 여는 무인 아이스크림 할인점</h1>
+    </div>
+    <div class="stamp" role="img" aria-label="판정: No-go"><span>NO-GO</span></div>
+  </div>
+  <dl class="basis">
+    <div><dt>검토일</dt><dd>2026-11-29</dd></div>
+    <div><dt>목표 수준</dt><dd>재직 중 부수입, 월 순이익 100만 원</dd></div>
+    <div><dt>투입 자원</dt><dd>1인, 주 5시간, 자본 4,000만 원(보증금 포함)</dd></div>
+    <div><dt>적용한 가정</dt><dd>수도권 주거지 1층 33㎡ 신규 출점. 목표 금액과 자본은 예시를 위해 가정했다.</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2><i>1</i>판정</h2>
+  <div class="verdict">
+    <p class="why">지금 신규 출점은 권하지 않는다. 가장 약한 고리는 차별화와 방어력이다. 같은 상품을 같은 값에 파는 가게라서 옆에 한 곳만 더 생겨도 매출이 나뉘는데, 그 진입 비용이 2,000만 원 수준이다. 기준 시나리오로 계산하면 월 이익이 33만 원이어서 목표인 100만 원에 못 미치고, 시설 투자비 회수에 61개월이 걸린다.</p>
+    <div class="two">
+      <div><b>가장 강한 근거</b>점포 수는 늘었는데 2025년 아이스크림 할인점 전체 매출은 10% 줄었다.<sup><a href="#s1">1</a></sup></div>
+      <div><b>가장 큰 위험</b>개점 후 인근에 경쟁점이 들어서면 임대차 기간 내내 적자를 안고 간다.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><i>2</i>스코어카드</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>항목</th><th>점수</th><th>근거</th><th>등급</th></tr></thead>
+    <tbody>
+      <tr><td class="k">문제</td><td class="n"><span class="pips s3"></span>3</td><td>집 근처에서 싸게 사려는 수요는 실재한다. 무인 할인점이 아이스크림 매출의 34.3%를 차지해 편의점(27.1%)을 앞섰다.<sup><a href="#s1">1</a></sup> 다만 이미 채워진 수요다.</td><td><span class="g fact">사실</span></td></tr>
+      <tr><td class="k">고객</td><td class="n"><span class="pips s4"></span>4</td><td>주거지 반경 300m 안의 세대, 특히 초·중학생이 있는 가구. 사용자와 결제자가 같고 결제 장벽이 없다.</td><td><span class="g est">추정</span></td></tr>
+      <tr class="weak"><td class="k">시장 크기·성장</td><td class="n"><span class="pips s2"></span>2</td><td>점포 수는 늘었지만 2025년 아이스크림 할인점 전체 매출은 10% 줄었다.<sup><a href="#s1">1</a></sup> 점포당 몫이 작아지는 시장이다.</td><td><span class="g fact">사실</span></td></tr>
+      <tr class="weak"><td class="k">타이밍</td><td class="n"><span class="pips s1"></span>1</td><td>늦었다. 점포 수 추정치는 2019년 1,975개에서 2022년 6,682개로 늘었고,<sup><a href="#s2">2</a></sup> 2026년 상반기 자영업 폐업은 62만 4천 건으로 반기 기준 최고치다.<sup><a href="#s5">5</a></sup></td><td><span class="g fact">사실</span></td></tr>
+      <tr class="weak"><td class="k">경쟁·차별화</td><td class="n"><span class="pips s1"></span>1</td><td>모든 점포가 같은 제조사의 같은 상품을 판다. 경쟁 수단이 가격뿐이고,<sup><a href="#s1">1</a></sup> 편의점·슈퍼도 묶음 할인으로 맞선다.<sup><a href="#s3">3</a></sup></td><td><span class="g fact">사실</span></td></tr>
+      <tr class="weak"><td class="k">방어력</td><td class="n"><span class="pips s1"></span>1</td><td>초기 투자비 약 2,000만 원이면 누구나 옆에 같은 가게를 낼 수 있다.<sup><a href="#s1">1</a></sup> 반경 수백 미터에 3~4개가 몰린 사례가 보도됐다.<sup><a href="#s1">1</a></sup></td><td><span class="g fact">사실</span></td></tr>
+      <tr><td class="k">수익 모델</td><td class="n"><span class="pips s4"></span>4</td><td>완제품을 사 와서 마진을 붙여 파는 단순한 구조. 검증된 모델이고 결제도 즉시 이뤄진다.</td><td><span class="g fact">사실</span></td></tr>
+      <tr class="weak"><td class="k">단위 경제성</td><td class="n"><span class="pips s2"></span>2</td><td>원가율 65~70%,<sup><a href="#s11">11</a></sup> 월 고정비 약 190만 원으로 잡으면 손익분기 매출이 월 717만 원이다. 기준 시나리오의 월 이익은 33만 원에 그친다.</td><td><span class="g est">추정</span></td></tr>
+      <tr><td class="k">유통(GTM)</td><td class="n"><span class="pips s3"></span>3</td><td>입지가 곧 유통이다. 좋은 자리를 잡으면 따로 고객을 모을 필요가 없지만, 입지는 아직 정해지지 않았다.</td><td><span class="g asm">가정</span></td></tr>
+      <tr><td class="k">실행 적합성</td><td class="n"><span class="pips s3"></span>3</td><td>진열·청소·정산은 하루 30분 수준으로 직장과 병행할 수 있다. 다만 절도와 기기 고장은 근무 시간에도 생긴다. 무인점포 절도는 2025년 11,015건이었다.<sup><a href="#s4">4</a></sup></td><td><span class="g est">추정</span></td></tr>
+      <tr><td class="k">법·규제·제약</td><td class="n"><span class="pips s3"></span>3</td><td>포장 완제품만 팔면 식품위생법상 영업신고 대상이 아닌 자유업으로 운영된다.<sup><a href="#s9">9</a></sup> 재직 중이면 취업규칙의 겸업 조항 확인이 필요하다.</td><td><span class="g asm">가정</span></td></tr>
+      <tr class="weak"><td class="k">리스크·하방</td><td class="n"><span class="pips s2"></span>2</td><td>임대차 계약 기간에 묶이고, 시설의 잔존 가치가 낮다. 접을 때 원상복구 비용이 든다. 손실은 약 2,000만 원과 남은 월세로 한정된다.</td><td><span class="g est">추정</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend">
+    <span><span class="g fact">사실</span> 출처로 확인됨</span>
+    <span><span class="g est">추정</span> 근거 있는 계산</span>
+    <span><span class="g asm">가정</span> 아직 검증 안 됨</span>
+    <span>붉은 항목은 2점 이하, 판정을 좌우하는 약한 고리</span>
+  </div>
+</section>
+
+<section>
+  <h2><i>3</i>경쟁 지형</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>이름</th><th>유형</th><th>가격</th><th>규모 신호</th><th>강점</th><th>약점·사용자 불만</th></tr></thead>
+    <tbody>
+      <tr><td class="k">인근 무인 아이스크림 할인점</td><td class="n">직접</td><td>상시 할인가</td><td>추정 4,200~6,700개 이상<sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup></td><td>같은 상품, 같은 가격, 24시간</td><td>점포 간 차이가 없어 가까운 곳으로 간다</td></tr>
+      <tr><td class="k">편의점</td><td class="n">간접</td><td>묶음 할인, 과거 개당 350원 행사<sup><a href="#s13">13</a></sup></td><td>아이스크림 매출 비중 27.1%<sup><a href="#s1">1</a></sup></td><td>어디에나 있고 다른 장보기와 함께 산다</td><td>낱개 정가는 비싸다</td></tr>
+      <tr><td class="k">기업형 슈퍼·대형마트</td><td class="n">간접</td><td>5개 이상 50% 할인 사례<sup><a href="#s3">3</a></sup></td><td>확인 불가</td><td>장보기 동선에 포함</td><td>충동 구매 접근성이 낮다</td></tr>
+      <tr><td class="k">양도 매물로 나온 기존 점포</td><td class="n">대체 진입</td><td>권리금 없이 나오는 사례<sup><a href="#s12">12</a></sup></td><td>매물 플랫폼에 상시 등록</td><td>시설비 없이 시작, 실제 매출 확인 가능</td><td>파는 이유가 대개 수익 부진이다</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>빈자리.</b> 상품으로 채울 빈자리는 없다. 남은 빈자리는 입지뿐인데, 경쟁점이 없는 좋은 자리는 누군가 곧 따라 들어온다. 전국 점포 수는 공식 통계가 없고 추정치가 출처마다 크게 다르다.</p>
+</section>
+
+<section>
+  <h2><i>4</i>시장 크기</h2>
+  <p class="formula">반경 300m 세대 수 × 세대당 월 구매 횟수 × 객단가 × 내 점포 점유율 = 월 매출
+    <small>네 숫자 모두 입지가 정해지지 않아 가정이다. 점포 한 곳의 상권이 곧 시장이므로 전국 규모는 판단에 쓰지 않았다.</small></p>
+  <div class="cases">
+    <div><b>보수</b><strong>월 281만 원</strong><span>1,500세대, 월 1.5회, 5,000원, 점유율 25%</span></div>
+    <div class="base"><b>기준</b><strong>월 840만 원</strong><span>2,000세대, 월 2회, 6,000원, 점유율 35%</span></div>
+    <div><b>낙관</b><strong>월 1,800만 원</strong><span>3,000세대, 월 2.5회, 6,000원, 점유율 40%</span></div>
+  </div>
+  <p class="note">참고용 시장 조사 수치: 점포당 평균 매출에 대한 신뢰할 만한 공개 통계는 확인 불가. 채널 전체로는 무인 할인점이 아이스크림 매출의 34.3%를 차지한다(닐슨, 2025).<sup><a href="#s1">1</a></sup></p>
+</section>
+
+<section>
+  <h2><i>5</i>수익성</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>항목</th><th class="r">값</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td class="k">가격 가설</td><td class="n r">매출총이익률 30%</td><td>원가율 65~70%. 설비 판매업체 블로그 수치라 낙관 쪽일 수 있다.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td class="k">목표 달성에 필요한 월 매출</td><td class="n r">1,094만 원</td><td>(고정비 190 + 목표 100) ÷ 순마진 26.5%. 하루 약 36만 원, 객단가 5,500원이면 66명.</td></tr>
+      <tr><td class="k">주요 비용</td><td class="n r">매출의 3.5%</td><td>카드 수수료와 도난·폐기 손실 (가정)</td></tr>
+      <tr><td class="k">손익분기</td><td class="n r">월 717만 원</td><td>190 ÷ 26.5%</td></tr>
+      <tr><td class="k">초기 비용</td><td class="n r">2,000만 원</td><td>시설·키오스크·초도 물품.<sup><a href="#s1">1</a></sup> 보증금 2,000만 원은 별도이며 회수 가능 (가정)</td></tr>
+      <tr><td class="k">월 고정비</td><td class="n r">190만 원</td><td>임대료 110(가정), 전기 60,<sup><a href="#s11">11</a></sup> 통신·보안·키오스크 20(가정). 전국 소규모 상가 평균 임대료는 ㎡당 20,600원으로 33㎡면 약 68만 원.<sup><a href="#s7">7</a></sup></td></tr>
+      <tr><td class="k">최대 손실 한도</td><td class="n r">2,000만 원, 12개월</td><td>가정. 시설비 전액과 1년</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">기준 시나리오로 본 12개월 (신규 출점)</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>시점</th><th class="r">월 매출</th><th class="r">월 비용</th><th class="r">월 이익</th><th class="r">누적 손익</th></tr></thead>
+    <tbody>
+      <tr><td class="k">3개월</td><td class="n r">840만 원</td><td class="n r">807만 원</td><td class="n r">33만 원</td><td class="n r">−1,902만 원</td></tr>
+      <tr><td class="k">6개월</td><td class="n r">840만 원</td><td class="n r">807만 원</td><td class="n r">33만 원</td><td class="n r">−1,804만 원</td></tr>
+      <tr><td class="k">12개월</td><td class="n r">840만 원</td><td class="n r">807만 원</td><td class="n r">33만 원</td><td class="n r">−1,609만 원</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>민감도.</b> 결과를 가장 크게 바꾸는 변수는 점유율이다. 경쟁점이 하나 생겨 매출이 절반이 되면 월 79만 원 적자가 된다. 겨울 비수기 매출 감소는 수치를 확인하지 못해 반영하지 않았으므로 실제는 이보다 나쁠 수 있다.</p>
+</section>
+
+<section>
+  <h2><i>6</i>가장 위험한 가정과 검증 방법</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>가정</th><th>검증 실험</th><th>통과 기준</th><th>중단 기준</th></tr></thead>
+    <tbody>
+      <tr><td class="k" style="white-space:normal">후보 입지에서 월 1,100만 원 매출이 나온다</td><td>양도 매물 세 곳에 최근 12개월 카드 매출 자료를 요청해 실제 수치를 본다</td><td>세 곳 중 한 곳 이상이 월평균 1,100만 원 이상</td><td>세 곳 모두 800만 원 미만</td></tr>
+      <tr><td class="k" style="white-space:normal">반경 300m 안에 경쟁점이 없고 앞으로도 들어오기 어렵다</td><td>후보지 주변을 걸어서 경쟁점과 빈 1층 상가 수를 센다</td><td>경쟁점 0곳, 빈 1층 상가 2곳 이하</td><td>경쟁점 1곳 이상</td></tr>
+      <tr><td class="k" style="white-space:normal">직장과 병행할 수 있다</td><td>운영 중인 점주 두 명에게 주간 방문 횟수와 근무 중 호출 빈도를 묻는다</td><td>주 5시간 이내, 근무 중 호출 월 2회 이하</td><td>주 10시간 이상</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><i>7</i>실행 계획</h2>
+  <p><b>살릴 수 있는 변형.</b> 신규 출점 대신, 실제 매출이 확인된 기존 점포를 낮은 권리금으로 인수한다. 인수 비용 500만 원에 월 매출 1,100만 원이면 월 이익 약 101만 원, 12개월 누적 약 718만 원이다. 아래 계획은 이 변형 기준이다.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>기간</th><th>할 일</th><th>완료 기준</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1~30일</td><td>위 세 가지 검증. 회사 겸업 규정 확인</td><td>통과 기준 세 개 중 세 개 충족, 겸업 가능 확인</td></tr>
+      <tr><td class="k">31~60일</td><td>통과한 매물의 임대차 조건·잔여 기간·원상복구 범위 확인, 인수 협상</td><td>인수 비용 500만 원 이하, 잔여 계약 12개월 이상</td></tr>
+      <tr><td class="k">61~90일</td><td>인수 후 운영. 매입처 조건 재협상, 도난 대비 장치 보강</td><td>첫 달 매출이 자료상 평균의 90% 이상</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>첫 고객 확보.</b> 인수형은 기존 단골이 그대로 온다. 신규 고객 확보 계획이 필요 없다는 점이 이 변형의 핵심이다.</p>
+  <p><b>볼 지표.</b> 월 매출(목표 1,100만 원), 매출 대비 손실률(목표 2% 이하), 주간 투입 시간(목표 5시간 이하).</p>
+  <p class="note">주 5시간 투입 기준. 세무 신고는 세무사나 신고 대행 서비스로, 야간 긴급 대응은 보안업체 출동 서비스로 메운다.</p>
+</section>
+
+<section>
+  <h2><i>8</i>사업 운영 준비</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>영역</th><th>필요한 것</th><th>상태</th><th>확인처</th></tr></thead>
+    <tbody>
+      <tr><td class="k">사업자·신고</td><td>사업자등록. 포장 완제품만 팔면 영업신고 대상이 아니지만,<sup><a href="#s9">9</a></sup> 음료 제조기 등을 두면 신고 대상이 될 수 있다</td><td><span class="st todo">해야 함</span></td><td>관할 세무서, 구청 위생과</td></tr>
+      <tr><td class="k">겸업·지식재산</td><td>근로계약·취업규칙의 겸업 조항. 가맹점이면 가맹계약서와 정보공개서</td><td><span class="st ask">확인 필요</span></td><td>회사 규정, 노무사</td></tr>
+      <tr><td class="k">결제·세금</td><td>키오스크·카드 단말 계약, 부가세 과세 유형, 종합소득세. 월급 외 소득이 연 2,000만 원을 넘으면 건강보험료가 추가된다<sup><a href="#s10">10</a></sup></td><td><span class="st ask">확인 필요</span></td><td>세무사, 국민건강보험공단</td></tr>
+      <tr><td class="k">임대차</td><td>계약 기간, 중도 해지 조건, 원상복구 범위, 건물 용도</td><td><span class="st todo">해야 함</span></td><td>공인중개사, 건축물대장</td></tr>
+      <tr><td class="k">운영</td><td>CCTV와 출동 서비스, 정전 시 냉동고 대응, 재고 발주 주기</td><td><span class="st todo">해야 함</span></td><td>본인, 보안업체</td></tr>
+      <tr><td class="k">외부 의존</td><td>매입처 한 곳 의존 여부, 무상 대여 냉동고의 회수 조건</td><td><span class="st ask">확인 필요</span></td><td>도매 대리점 계약서</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">조사 시점의 공개 자료를 근거로 적었다. 법률·세무 판단은 전문가 확인이 필요하다.</p>
+</section>
+
+<section>
+  <h2><i>9</i>리스크</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>리스크</th><th>가능성</th><th>영향</th><th>대응</th></tr></thead>
+    <tbody>
+      <tr><td class="k" style="white-space:normal">인근에 경쟁점 개점</td><td class="n">높음</td><td class="n">높음</td><td>잔여 임대차가 짧은 매물을 골라 빠질 수 있게 한다. 생기면 3개월 매출을 보고 중단 기준을 적용한다</td></tr>
+      <tr><td class="k" style="white-space:normal">도난·기물 파손</td><td class="n">높음</td><td class="n">중간</td><td>CCTV와 출동 서비스, 손실률 월별 점검. 무인점포 절도는 5년 사이 3배 넘게 늘었다<sup><a href="#s4">4</a></sup></td></tr>
+      <tr><td class="k" style="white-space:normal">겨울 비수기와 전기요금</td><td class="n">높음</td><td class="n">중간</td><td>과자·음료 구색으로 보완, 여름 이익을 겨울 고정비로 적립</td></tr>
+      <tr><td class="k" style="white-space:normal">회사 겸업 규정 위반</td><td class="n">확인 필요</td><td class="n">높음</td><td>시작 전에 규정을 확인하고 필요하면 승인을 받는다</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><i>10</i>중단 기준</h2>
+  <div class="stop">
+    <p>30일 안에 월 매출 1,100만 원 이상이 자료로 확인되는 매물을 찾지 못하면 접는다.</p>
+    <p>인수 후에는 3개월 연속 월 매출이 717만 원(손익분기) 아래면 임대차 만료에 맞춰 정리한다.</p>
+  </div>
+</section>
+
+<section>
+  <h2><i>11</i>출처</h2>
+  <ol class="sources">
+    <li id="s1">뉴스토마토, 「우후죽순 늘어난 무인 할인점…제조사는 '방긋', 점주는 '눈물'」, <a href="https://www.newstomato.com/readnews.aspx?no=1296691">https://www.newstomato.com/readnews.aspx?no=1296691</a> (확인일 2026-11-29)</li>
+    <li id="s2">쿠키뉴스, 「무인매장 늘었지만 빙과업계 고심」, <a href="https://www.kukinews.com/article/view/kuk202306190196">https://www.kukinews.com/article/view/kuk202306190196</a> (확인일 2026-11-29)</li>
+    <li id="s3">비즈워치, 아이스크림 할인점 가격 비교 기사 (2024-06-20), <a href="https://news.bizwatch.co.kr/article/consumer/2024/06/20/0038">https://news.bizwatch.co.kr/article/consumer/2024/06/20/0038</a> (확인일 2026-11-29)</li>
+    <li id="s4">세계일보, 「매장 수 급증에도 보안은 '구멍'」 (2026-04-15), <a href="https://www.segye.com/newsView/20260415521405">https://www.segye.com/newsView/20260415521405</a> (확인일 2026-11-29)</li>
+    <li id="s5">다음 뉴스, 무인 점포 확산과 2026년 상반기 폐업 통계 기사, <a href="https://v.daum.net/v/fYG7zBcnWJ">https://v.daum.net/v/fYG7zBcnWJ</a> (확인일 2026-11-29)</li>
+    <li id="s6">SBS Biz, 2026년 3분기 상업용부동산 임대동향조사 보도, <a href="https://biz.sbs.co.kr/amp/article/20000343101">https://biz.sbs.co.kr/amp/article/20000343101</a> (확인일 2026-11-29)</li>
+    <li id="s7">파이낸셜뉴스, 2026년 2분기 상업용부동산 임대동향 보도, <a href="https://www.fnnews.com/news/202607301012142708">https://www.fnnews.com/news/202607301012142708</a> (확인일 2026-11-29)</li>
+    <li id="s8">경북매일, 2026년 3분기 상가 공실률 보도, <a href="https://kbmaeil.com/article/20261029500178">https://kbmaeil.com/article/20261029500178</a> (확인일 2026-11-29)</li>
+    <li id="s9">비즈한국, 무인 판매점 위생·영업신고 실태 기사, <a href="https://www.bizhankook.com/bk/article/27986">https://www.bizhankook.com/bk/article/27986</a> (확인일 2026-11-29)</li>
+    <li id="s10">국민건강보험공단, 부과체계 2단계 개편 안내, <a href="https://www.nhis.or.kr/static/alim/paper/oldpaper/202209/sub/17.html">https://www.nhis.or.kr/static/alim/paper/oldpaper/202209/sub/17.html</a> (확인일 2026-11-29)</li>
+    <li id="s11">한성쇼케이스 블로그(냉동 설비 판매업체), 아이스크림 창업 비용·수익률 글, <a href="https://blog.hansungshowcase.kr/aiseukeuritchateok-biyotbuteo-suikryulkkaji-2026nyeon-choesin-hyeonsil-gaideu">https://blog.hansungshowcase.kr/aiseukeuritchateok-biyotbuteo-suikryulkkaji-2026nyeon-choesin-hyeonsil-gaideu</a> (확인일 2026-11-29)</li>
+    <li id="s12">당근 부동산, 무인 아이스크림 할인점 양도 매물, <a href="https://realty.daangn.com/articles/3699298">https://realty.daangn.com/articles/3699298</a> (확인일 2026-11-29)</li>
+    <li id="s13">한국경제, 편의점 아이스크림 초저가 행사 기사 (2021), <a href="https://www.hankyung.com/amp/202104299850i">https://www.hankyung.com/amp/202104299850i</a> (확인일 2026-11-29)</li>
+  </ol>
+</section>
+
+<footer>스킬 사용 예시로 작성한 보고서입니다. 공개 자료 조사에 기반한 검토이며 투자·법률·세무 자문이 아닙니다. "확인 불가"는 자료를 찾지 못했다는 뜻입니다.</footer>
+
+</div>
+</body>
+</html>

@@ -13,7 +13,7 @@
 
 [English](README.md) | **한국어**
 
-<img src="docs/preview-ko.png" alt="보고서 레이아웃" width="720">
+<img src="docs/preview-ko.png" alt="예시 보고서" width="720">
 
 </div>
 
@@ -46,6 +46,15 @@
 | 11 | 출처 | 번호, URL, 확인일 |
 
 **심사 항목 12개:** 문제, 고객, 시장 크기·성장, 타이밍, 경쟁·차별화, 방어력, 수익 모델, 단위 경제성, 유통, 실행 적합성, 법·규제·제약, 리스크·하방.
+
+## 예시 보고서
+
+직장인이 부업으로 많이 고려하는 무인 아이스크림 할인점 창업을 정식 검토한 결과입니다. 신규 출점은 No-go로 판정했고, 살릴 수 있는 변형으로 기존 점포 인수를 제시합니다.
+
+- 한국어: [PDF](examples/business-review-unmanned-ice-cream-store-20261129-ko.pdf) · [HTML](examples/business-review-unmanned-ice-cream-store-20261129-ko.html)
+- 영어: [PDF](examples/business-review-unmanned-ice-cream-store-20261129-en.pdf) · [HTML](examples/business-review-unmanned-ice-cream-store-20261129-en.html)
+
+예시의 목표 금액과 자본은 설명을 위해 가정한 값이고, 시장 자료는 보고서 끝의 출처에서 2026-11-29에 확인한 것입니다.
 
 ## 설치
 
