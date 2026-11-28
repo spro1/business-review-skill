@@ -58,7 +58,24 @@ The goal and capital in the example were assumed for illustration; the market da
 
 ## Install
 
-### Claude Code
+### Claude Code (plugin, recommended)
+
+Inside a Claude Code session:
+
+```
+/plugin install business-review --marketplace spro1/business-review-skill
+```
+
+That one line needs Claude Code 2.1.275 or later. On earlier versions, or from your shell, use two steps:
+
+```bash
+claude plugin marketplace add spro1/business-review-skill
+claude plugin install business-review@business-review-skill
+```
+
+Update later with `claude plugin marketplace update business-review-skill`.
+
+### Claude Code (manual copy)
 
 ```bash
 git clone https://github.com/spro1/business-review-skill.git
@@ -137,6 +154,8 @@ It adjusts for solo side businesses, open-source projects, two-sided platforms a
 ## Repository layout
 
 ```
+.claude-plugin/marketplace.json      # lets Claude Code install this repo as a plugin
+examples/                            # example reports (ko/en, HTML and PDF)
 business-review/
 ├── SKILL.md                         # the skill
 ├── assets/

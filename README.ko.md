@@ -58,7 +58,24 @@
 
 ## 설치
 
-### Claude Code
+### Claude Code (플러그인, 권장)
+
+Claude Code 세션 안에서 한 줄로 설치합니다.
+
+```
+/plugin install business-review --marketplace spro1/business-review-skill
+```
+
+이 한 줄 설치는 Claude Code 2.1.275 이상에서 동작합니다. 그 이전 버전이거나 셸에서 설치하려면 두 단계로 합니다.
+
+```bash
+claude plugin marketplace add spro1/business-review-skill
+claude plugin install business-review@business-review-skill
+```
+
+나중에 업데이트할 때는 `claude plugin marketplace update business-review-skill`을 실행합니다.
+
+### Claude Code (직접 복사)
 
 ```bash
 git clone https://github.com/spro1/business-review-skill.git
@@ -137,6 +154,8 @@ python business-review/scripts/render_pdf.py report.html report.pdf
 ## 저장소 구성
 
 ```
+.claude-plugin/marketplace.json      # Claude Code에서 플러그인으로 설치할 수 있게 하는 파일
+examples/                            # 예시 보고서 (한·영, HTML과 PDF)
 business-review/
 ├── SKILL.md                         # 스킬 본문 (영문)
 ├── assets/

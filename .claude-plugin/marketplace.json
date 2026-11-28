@@ -1,0 +1,18 @@
+{
+  "name": "business-review-skill",
+  "description": "An investment-committee style business review skill with HTML/PDF reports in English or Korean",
+  "owner": {
+    "name": "spro1"
+  },
+  "plugins": [
+    {
+      "name": "business-review",
+      "source": "./business-review",
+      "description": "Review a business idea like an investment committee: research, 12-criteria scorecard, Go / Conditional / No-go verdict, and an HTML or PDF report in English or Korean",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://github.com/spro1/business-review-skill",
+      "keywords": ["business", "market-research", "report", "startup"]
+    }
+  ]
+}
