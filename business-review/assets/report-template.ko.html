@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[아이템명] 사업성 검토</title>
+<!--
+  business-review 보고서 템플릿
+
+  쓰는 법
+  - [대괄호] 문구와 예시 행을 실제 내용으로 바꾼다. 해당 없는 섹션은 지우지 말고 "해당 없음"과 이유를 적는다.
+  - <body>의 class로 판정을 정한다: v-go | v-cond | v-nogo  (도장과 판정 영역의 색이 함께 바뀐다)
+  - 도장 문구: GO | 조건부 | NO-GO
+  - 점수: <span class="pips s3"></span> 의 s1~s5. 2점 이하는 자동으로 붉게 표시된다(약한 고리).
+    2점 이하 행에는 <tr class="weak"> 를 붙인다.
+  - 근거 등급: <span class="g fact">사실</span> | <span class="g est">추정</span> | <span class="g asm">가정</span>
+  - 시장 크기 3열 중 기준 시나리오에만 class="base"를 둔다.
+  - 운영 준비 상태: <span class="st done">준비됨</span> | <span class="st todo">해야 함</span> | <span class="st ask">확인 필요</span>
+
+  바꾸지 않는 것
+  - 외부 CSS·JS·폰트·이미지를 추가하지 않는다(오프라인·PDF 변환·공유에서 깨지지 않도록).
+  - 색·서체·섹션 순서. 강조는 도장 하나에만 쓰고 나머지는 조용하게 둔다.
+-->
+<style>
+  :root{
+    --ink:#121826; --slate:#566070; --faint:#8a93a1; --rule:#d8dde5; --wash:#f3f5f8; --paper:#fff;
+    --go:#0f7b4f; --cond:#b26a00; --nogo:#c4281c;
+    --v:var(--cond);
+  }
+  body.v-go{--v:var(--go)} body.v-cond{--v:var(--cond)} body.v-nogo{--v:var(--nogo)}
+
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body{margin:0; background:var(--wash); color:var(--ink);
+    font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere;
+    font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased}
+  .sheet{max-width:900px; margin:32px auto; background:var(--paper); padding:56px 64px 48px;
+    border-top:6px solid var(--ink)}
+
+  /* 머리 */
+  .head{display:flex; justify-content:space-between; align-items:flex-start; gap:32px}
+  .kind{font-size:13px; font-weight:600; color:var(--slate); margin:0 0 10px}
+  h1{font-size:34px; line-height:1.25; font-weight:800; letter-spacing:-.025em; margin:0; max-width:16em}
+  .stamp{flex:none; margin-top:4px; transform:rotate(-5deg); color:var(--v);
+    border:3px solid currentColor; border-radius:6px; padding:3px; opacity:.92}
+  .stamp span{display:block; border:1px solid currentColor; border-radius:3px;
+    padding:6px 18px 7px; font-size:26px; font-weight:900; letter-spacing:.04em; line-height:1.2; white-space:nowrap}
+
+  .basis{display:grid; grid-template-columns:auto 1fr 1fr 1.4fr; gap:0 28px; margin:36px 0 0;
+    padding:14px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--rule)}
+  .basis dt{font-size:12px; font-weight:600; color:var(--slate)}
+  .basis dd{margin:2px 0 0; font-size:13.5px; line-height:1.5}
+
+  /* 섹션 */
+  section{margin-top:44px}
+  h2{display:flex; align-items:baseline; gap:10px; font-size:19px; font-weight:800; letter-spacing:-.015em;
+    margin:0 0 14px; break-after:avoid}
+  h2 i{font-style:normal; font-size:13px; font-weight:600; color:var(--faint); min-width:1.2em}
+  p{margin:8px 0; max-width:44em}
+  .note{font-size:13.5px; color:var(--slate)}
+  sup a{color:var(--slate); text-decoration:none; font-size:11px; padding:0 1px}
+
+  /* 판정 */
+  .verdict{border-top:3px solid var(--v); background:var(--wash); padding:20px 24px 6px; break-inside:avoid}
+  .verdict .why{font-size:17px; line-height:1.65; font-weight:500; margin:0; max-width:none}
+  .two{display:grid; grid-template-columns:1fr 1fr; margin-top:18px; border-top:1px solid var(--rule)}
+  .two div{padding:12px 20px 14px 0}
+  .two div + div{padding-left:20px; border-left:1px solid var(--rule)}
+  .two b{display:block; font-size:12px; font-weight:600; color:var(--slate); margin-bottom:2px}
+
+  /* 표 */
+  .scroll{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.55}
+  th{font-size:12px; font-weight:600; color:var(--slate); text-align:left; white-space:nowrap;
+    padding:0 14px 7px 0; border-bottom:1px solid var(--ink)}
+  td{padding:10px 14px 10px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+  th:last-child, td:last-child{padding-right:0}
+  tr{break-inside:avoid}
+  td.k{font-weight:700; white-space:nowrap}
+  td.n{white-space:nowrap}
+  td.r, th.r{text-align:right}
+  tr.weak td.k{color:var(--nogo)}
+
+  .pips{--n:3; --c:var(--ink); display:inline-block; width:70px; height:8px; margin-right:8px; vertical-align:baseline;
+    background:linear-gradient(to right, var(--c) calc(var(--n) * 20%), var(--rule) 0);
+    -webkit-mask:repeating-linear-gradient(to right, #000 0 12px, transparent 12px 14.5px);
+            mask:repeating-linear-gradient(to right, #000 0 12px, transparent 12px 14.5px)}
+  .pips.s1{--n:1; --c:var(--nogo)} .pips.s2{--n:2; --c:var(--nogo)} .pips.s3{--n:3} .pips.s4{--n:4} .pips.s5{--n:5}
+
+  .g{font-size:12px; font-weight:700; white-space:nowrap}
+  .g::before{content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:1px; border:1.5px solid currentColor}
+  .g.fact{color:var(--ink)} .g.fact::before{background:currentColor}
+  .g.est{color:var(--slate)} .g.est::before{background:linear-gradient(to right, currentColor 50%, transparent 0)}
+  .g.asm{color:var(--cond)}
+  .legend{display:flex; flex-wrap:wrap; gap:4px 18px; margin:10px 0 0; font-size:12px; color:var(--slate)}
+
+  .sub{font-size:13px; font-weight:700; margin:22px 0 8px; break-after:avoid}
+  .st{font-size:12px; font-weight:700; white-space:nowrap}
+  .st.done{color:var(--go)} .st.todo{color:var(--ink)} .st.ask{color:var(--cond)}
+  /* 시장 크기 */
+  .formula{font-size:15px; font-weight:600; padding:12px 16px; background:var(--wash); border-left:3px solid var(--ink); margin:0 0 4px; max-width:none}
+  .formula small{display:block; font-size:12.5px; font-weight:400; color:var(--slate); margin-top:2px}
+  .cases{display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--rule); break-inside:avoid}
+  .cases div{padding:16px 20px 14px 0}
+  .cases div + div{padding-left:20px; border-left:1px solid var(--rule)}
+  .cases b{display:block; font-size:12px; font-weight:600; color:var(--slate)}
+  .cases strong{display:block; font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--slate)}
+  .cases .base strong{color:var(--ink)}
+  .cases span{display:block; font-size:13px; line-height:1.5; color:var(--slate)}
+
+  /* 중단 기준 */
+  .stop{border-left:3px solid var(--nogo); padding:2px 0 2px 18px}
+  .stop p:first-child{font-size:16px; font-weight:700}
+
+  /* 출처 */
+  .sources{margin:0; padding-left:1.6em; font-size:12.5px; line-height:1.6; color:var(--slate)}
+  .sources li{margin:3px 0; padding-left:2px}
+  .sources a{color:var(--ink); word-break:break-all}
+  a:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+
+  footer{margin-top:48px; padding-top:12px; border-top:1px solid var(--ink); font-size:12px; line-height:1.6; color:var(--faint)}
+
+  @media (max-width:720px){
+    .sheet{margin:0; padding:32px 20px}
+    h1{font-size:26px}
+    .head{flex-direction:column-reverse; gap:16px}
+    .stamp span{font-size:20px}
+    .basis{grid-template-columns:1fr 1fr; gap:12px 20px}
+    .two, .cases{grid-template-columns:1fr}
+    .two div + div, .cases div + div{padding-left:0; border-left:0; border-top:1px solid var(--rule)}
+    table{min-width:560px}
+  }
+  @page{size:A4; margin:16mm 15mm 15mm}
+  @media print{
+    body{background:none; font-size:10.5pt}
+    .sheet{max-width:none; margin:0; padding:0; border-top:0}
+    h1{font-size:24pt} section{margin-top:26pt}
+    a{color:inherit}
+  }
+</style>
+</head>
+<body class="v-cond">
+<div class="sheet">
+
+<header>
+  <div class="head">
+    <div>
+      <p class="kind">사업성 검토 보고서</p>
+      <h1>[아이템명: 한 줄로 무엇을 누구에게 파는지]</h1>
+    </div>
+    <div class="stamp" role="img" aria-label="판정: 조건부"><span>조건부</span></div>
+  </div>
+  <dl class="basis">
+    <div><dt>검토일</dt><dd>[YYYY-MM-DD]</dd></div>
+    <div><dt>목표 수준</dt><dd>[예: 재직 중 부수입, 월 100만 원]</dd></div>
+    <div><dt>투입 자원</dt><dd>[예: 1인, 주 10시간, 초기 자금 없음]</dd></div>
+    <div><dt>적용한 가정</dt><dd>[확인하지 못해 가정한 내용. 없으면 "없음"]</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2><i>1</i>판정</h2>
+  <div class="verdict">
+    <p class="why">[판정 이유 한 문단. 가장 약한 고리가 무엇이고, 그래서 왜 이 판정인지를 두세 문장으로 쓴다.]</p>
+    <div class="two">
+      <div><b>가장 강한 근거</b>[한 문장]</div>
+      <div><b>가장 큰 위험</b>[한 문장]</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><i>2</i>스코어카드</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>항목</th><th>점수</th><th>근거</th><th>등급</th></tr></thead>
+    <tbody>
+      <tr><td class="k">문제</td><td class="n"><span class="pips s4"></span>4</td><td>[근거 한두 줄]<sup><a href="#s1">1</a></sup></td><td><span class="g fact">사실</span></td></tr>
+      <tr><td class="k">고객</td><td class="n"><span class="pips s3"></span>3</td><td>[근거]</td><td><span class="g est">추정</span></td></tr>
+      <tr><td class="k">시장 크기·성장</td><td class="n"><span class="pips s3"></span>3</td><td>[근거]</td><td><span class="g est">추정</span></td></tr>
+      <tr><td class="k">타이밍</td><td class="n"><span class="pips s4"></span>4</td><td>[근거]</td><td><span class="g fact">사실</span></td></tr>
+      <tr class="weak"><td class="k">경쟁·차별화</td><td class="n"><span class="pips s2"></span>2</td><td>[근거]<sup><a href="#s2">2</a></sup></td><td><span class="g fact">사실</span></td></tr>
+      <tr><td class="k">방어력</td><td class="n"><span class="pips s3"></span>3</td><td>[근거]</td><td><span class="g asm">가정</span></td></tr>
+      <tr><td class="k">수익 모델</td><td class="n"><span class="pips s3"></span>3</td><td>[근거]</td><td><span class="g est">추정</span></td></tr>
+      <tr><td class="k">단위 경제성</td><td class="n"><span class="pips s3"></span>3</td><td>[근거]</td><td><span class="g asm">가정</span></td></tr>
+      <tr class="weak"><td class="k">유통(GTM)</td><td class="n"><span class="pips s1"></span>1</td><td>[근거]</td><td><span class="g asm">가정</span></td></tr>
+      <tr><td class="k">실행 적합성</td><td class="n"><span class="pips s5"></span>5</td><td>[근거]</td><td><span class="g fact">사실</span></td></tr>
+      <tr><td class="k">법·규제·제약</td><td class="n"><span class="pips s3"></span>3</td><td>[근거. 전문가 확인이 필요한 사항은 여기에 표시]</td><td><span class="g asm">가정</span></td></tr>
+      <tr><td class="k">리스크·하방</td><td class="n"><span class="pips s4"></span>4</td><td>[근거]</td><td><span class="g est">추정</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend">
+    <span><span class="g fact">사실</span> 출처로 확인됨</span>
+    <span><span class="g est">추정</span> 근거 있는 계산</span>
+    <span><span class="g asm">가정</span> 아직 검증 안 됨</span>
+    <span>붉은 항목은 2점 이하, 판정을 좌우하는 약한 고리</span>
+  </div>
+</section>
+
+<section>
+  <h2><i>3</i>경쟁 지형</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>이름</th><th>유형</th><th>가격</th><th>규모 신호</th><th>강점</th><th>약점·사용자 불만</th></tr></thead>
+    <tbody>
+      <tr><td class="k">[경쟁자 A]<sup><a href="#s2">2</a></sup></td><td class="n">직접</td><td>[가격]</td><td>[매출·투자·사용자 수·스타]</td><td>[강점]</td><td>[약점]</td></tr>
+      <tr><td class="k">[경쟁자 B]</td><td class="n">간접</td><td>[가격]</td><td>[신호]</td><td>[강점]</td><td>[약점]</td></tr>
+      <tr><td class="k">[오픈소스·플랫폼 기능]</td><td class="n">무료 대안</td><td>무료</td><td>[신호]</td><td>[강점]</td><td>[약점]</td></tr>
+      <tr><td class="k">[엑셀·수작업·스크립트]</td><td class="n">현상 유지</td><td>없음</td><td>[얼마나 흔한가]</td><td>[왜 버티는가]</td><td>[어디서 아픈가]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>빈자리.</b> [경쟁자들이 못 채우는 지점이 어디인지, 그것이 진짜 기회인지 수요 부재인지에 대한 판단 한 문단.]</p>
+</section>
+
+<section>
+  <h2><i>4</i>시장 크기</h2>
+  <p class="formula">[도달 가능한 고객 수] × [전환율] × [객단가] × [기간] = [결과]
+    <small>[각 숫자의 출처 또는 가정을 여기에 적는다.]</small></p>
+  <div class="cases">
+    <div><b>보수</b><strong>[금액]</strong><span>[어떤 가정인가]</span></div>
+    <div class="base"><b>기준</b><strong>[금액]</strong><span>[어떤 가정인가]</span></div>
+    <div><b>낙관</b><strong>[금액]</strong><span>[어떤 가정인가]</span></div>
+  </div>
+  <p class="note">참고용 시장 조사 수치: [리서치 기관 수치와 출처. 못 찾았으면 "확인 불가".]</p>
+</section>
+
+<section>
+  <h2><i>5</i>수익성</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>항목</th><th class="r">값</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td class="k">가격 가설</td><td class="n r">[금액/월]</td><td>[유사 제품 가격 근거]</td></tr>
+      <tr><td class="k">목표 달성에 필요한 유료 고객</td><td class="n r">[N명]</td><td>[계산식]</td></tr>
+      <tr><td class="k">주요 비용</td><td class="n r">[금액/월]</td><td>[인프라·수수료·지원]</td></tr>
+      <tr><td class="k">손익분기</td><td class="n r">[N명, N개월]</td><td>[계산식]</td></tr>
+      <tr><td class="k">초기 비용</td><td class="n r">[금액]</td><td>[첫 매출 전까지 드는 돈: 개발 도구, 등록·신고, 도메인 등]</td></tr>
+      <tr><td class="k">월 고정비</td><td class="n r">[금액/월]</td><td>[고객이 0명이어도 나가는 돈]</td></tr>
+      <tr><td class="k">최대 손실 한도</td><td class="n r">[금액, 시간]</td><td>[여기까지 쓰고 안 되면 멈춘다고 정한 돈과 시간]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">기준 시나리오로 본 12개월</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>시점</th><th class="r">유료 고객</th><th class="r">월 매출</th><th class="r">월 비용</th><th class="r">누적 손익</th></tr></thead>
+    <tbody>
+      <tr><td class="k">3개월</td><td class="n r">[N명]</td><td class="n r">[금액]</td><td class="n r">[금액]</td><td class="n r">[금액]</td></tr>
+      <tr><td class="k">6개월</td><td class="n r">[N명]</td><td class="n r">[금액]</td><td class="n r">[금액]</td><td class="n r">[금액]</td></tr>
+      <tr><td class="k">12개월</td><td class="n r">[N명]</td><td class="n r">[금액]</td><td class="n r">[금액]</td><td class="n r">[금액]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>민감도.</b> [결과를 가장 크게 바꾸는 변수 하나와, 그 값이 절반일 때 12개월 결과가 어떻게 되는지.]</p>
+</section>
+
+<section>
+  <h2><i>6</i>가장 위험한 가정과 검증 방법</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>가정</th><th>검증 실험</th><th>통과 기준</th><th>중단 기준</th></tr></thead>
+    <tbody>
+      <tr><td class="k" style="white-space:normal">[가정 1]</td><td>[1~2주 안에, 가능하면 코드 없이 할 수 있는 실험]</td><td>[숫자]</td><td>[숫자]</td></tr>
+      <tr><td class="k" style="white-space:normal">[가정 2]</td><td>[실험]</td><td>[숫자]</td><td>[숫자]</td></tr>
+      <tr><td class="k" style="white-space:normal">[가정 3]</td><td>[실험]</td><td>[숫자]</td><td>[숫자]</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><i>7</i>실행 계획</h2>
+  <p><b>첫 버전 범위.</b> [넣는 것 세 가지 이내, 그리고 일부러 빼는 것.]</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>기간</th><th>할 일</th><th>완료 기준</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1~30일</td><td>[가정 검증 실험, 첫 버전 착수]</td><td>[숫자나 산출물]</td></tr>
+      <tr><td class="k">31~60일</td><td>[첫 버전 공개, 첫 사용자 확보]</td><td>[숫자나 산출물]</td></tr>
+      <tr><td class="k">61~90일</td><td>[첫 유료 전환, 반복 개선]</td><td>[숫자나 산출물]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>첫 고객 확보.</b> [어느 채널에서, 매주 무엇을 얼마나 해서, 몇 명을 데려올지.]</p>
+  <p><b>볼 지표.</b> [세 개 이내. 각각 지금 값과 90일 목표.]</p>
+  <p class="note">주 [N]시간 투입 기준. [혼자 못 하는 일과 그것을 어떻게 메울지: 외주, 도구, 생략.]</p>
+</section>
+
+<section>
+  <h2><i>8</i>사업 운영 준비</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>영역</th><th>필요한 것</th><th>상태</th><th>확인처</th></tr></thead>
+    <tbody>
+      <tr><td class="k">사업자·신고</td><td>[사업자 형태와 등록, 업종에 따른 신고·인허가]</td><td><span class="st todo">해야 함</span></td><td>[관할 기관, 세무사]</td></tr>
+      <tr><td class="k">겸업·지식재산</td><td>[근로계약의 겸업·직무발명 조항, 상표·도메인, 오픈소스 라이선스]</td><td><span class="st ask">확인 필요</span></td><td>[회사 규정, 노무사·변리사]</td></tr>
+      <tr><td class="k">결제·세금</td><td>[결제 수단과 수수료, 부가세·소득세, 증빙 발행]</td><td><span class="st todo">해야 함</span></td><td>[결제 대행사, 세무사]</td></tr>
+      <tr><td class="k">약관·개인정보</td><td>[이용약관, 환불 규정, 개인정보 처리방침]</td><td><span class="st todo">해야 함</span></td><td>[해당 법령, 전문가]</td></tr>
+      <tr><td class="k">운영</td><td>[고객 문의 경로, 장애 대응, 백업, 본업 시간과의 충돌]</td><td><span class="st done">준비됨</span></td><td>[본인]</td></tr>
+      <tr><td class="k">외부 의존</td><td>[플랫폼 정책, 한 곳에 의존하는 API·공급자와 그 대안]</td><td><span class="st ask">확인 필요</span></td><td>[해당 플랫폼 약관]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">나라와 업종에 따라 달라지는 항목입니다. 조사 시점의 공식 안내를 근거로 적었고, 법률·세무 판단은 전문가 확인이 필요합니다.</p>
+</section>
+
+<section>
+  <h2><i>9</i>리스크</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>리스크</th><th>가능성</th><th>영향</th><th>대응</th></tr></thead>
+    <tbody>
+      <tr><td class="k" style="white-space:normal">[리스크 1]</td><td class="n">[높음 | 중간 | 낮음]</td><td class="n">[높음 | 중간 | 낮음]</td><td>[미리 줄이는 방법, 터졌을 때 할 일]</td></tr>
+      <tr><td class="k" style="white-space:normal">[리스크 2]</td><td class="n">[가능성]</td><td class="n">[영향]</td><td>[대응]</td></tr>
+      <tr><td class="k" style="white-space:normal">[리스크 3]</td><td class="n">[가능성]</td><td class="n">[영향]</td><td>[대응]</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><i>10</i>중단 기준</h2>
+  <div class="stop">
+    <p>[N주 안에 X가 안 되면 접는다.]</p>
+    <p>[No-go인 경우, 살릴 수 있는 변형이 있으면 여기에 적는다.]</p>
+  </div>
+</section>
+
+<section>
+  <h2><i>11</i>출처</h2>
+  <ol class="sources">
+    <li id="s1">[제목], <a href="https://example.com">https://example.com</a> (확인일 [YYYY-MM-DD])</li>
+    <li id="s2">[제목], <a href="https://example.com">https://example.com</a> (확인일 [YYYY-MM-DD])</li>
+  </ol>
+</section>
+
+<footer>공개 자료 조사에 기반한 검토이며 투자·법률·세무 자문이 아닙니다. "확인 불가"는 자료를 찾지 못했다는 뜻입니다.</footer>
+
+</div>
+</body>
+</html>

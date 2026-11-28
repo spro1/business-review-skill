@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Item name] Business Review</title>
+<!--
+  business-review report template (English)
+
+  How to use
+  - Replace the [bracketed] text and sample rows with real content. Do not delete a section that does not apply: write "Not applicable" and why.
+  - Set the verdict with the <body> class: v-go | v-cond | v-nogo  (the stamp and verdict block change color together)
+  - Stamp text: GO | CONDITIONAL | NO-GO
+  - Score: s1 to s5 on <span class="pips s3"></span>. Scores of 2 or below turn red automatically (weak links).
+    Add <tr class="weak"> to rows scoring 2 or below.
+  - Evidence grade: <span class="g fact">Fact</span> | <span class="g est">Estimate</span> | <span class="g asm">Assumption</span>
+  - Of the three market-size columns, only the base case gets class="base".
+  - Readiness status: <span class="st done">Ready</span> | <span class="st todo">To do</span> | <span class="st ask">Needs checking</span>
+
+  Do not change
+  - No external CSS, JS, fonts or images (so it survives offline use, PDF conversion and sharing).
+  - Colors, typefaces, section order. The stamp is the only loud element; keep everything else quiet.
+-->
+<style>
+  :root{
+    --ink:#121826; --slate:#566070; --faint:#8a93a1; --rule:#d8dde5; --wash:#f3f5f8; --paper:#fff;
+    --go:#0f7b4f; --cond:#b26a00; --nogo:#c4281c;
+    --v:var(--cond);
+  }
+  body.v-go{--v:var(--go)} body.v-cond{--v:var(--cond)} body.v-nogo{--v:var(--nogo)}
+
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body{margin:0; background:var(--wash); color:var(--ink);
+    font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere;
+    font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased}
+  .sheet{max-width:900px; margin:32px auto; background:var(--paper); padding:56px 64px 48px;
+    border-top:6px solid var(--ink)}
+
+  /* header */
+  .head{display:flex; justify-content:space-between; align-items:flex-start; gap:32px}
+  .kind{font-size:13px; font-weight:600; color:var(--slate); margin:0 0 10px}
+  h1{font-size:34px; line-height:1.25; font-weight:800; letter-spacing:-.025em; margin:0; max-width:16em}
+  .stamp{flex:none; margin-top:4px; transform:rotate(-5deg); color:var(--v);
+    border:3px solid currentColor; border-radius:6px; padding:3px; opacity:.92}
+  .stamp span{display:block; border:1px solid currentColor; border-radius:3px;
+    padding:6px 18px 7px; font-size:26px; font-weight:900; letter-spacing:.04em; line-height:1.2; white-space:nowrap}
+
+  .basis{display:grid; grid-template-columns:auto 1fr 1fr 1.4fr; gap:0 28px; margin:36px 0 0;
+    padding:14px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--rule)}
+  .basis dt{font-size:12px; font-weight:600; color:var(--slate)}
+  .basis dd{margin:2px 0 0; font-size:13.5px; line-height:1.5}
+
+  /* sections */
+  section{margin-top:44px}
+  h2{display:flex; align-items:baseline; gap:10px; font-size:19px; font-weight:800; letter-spacing:-.015em;
+    margin:0 0 14px; break-after:avoid}
+  h2 i{font-style:normal; font-size:13px; font-weight:600; color:var(--faint); min-width:1.2em}
+  p{margin:8px 0; max-width:44em}
+  .note{font-size:13.5px; color:var(--slate)}
+  sup a{color:var(--slate); text-decoration:none; font-size:11px; padding:0 1px}
+
+  /* verdict */
+  .verdict{border-top:3px solid var(--v); background:var(--wash); padding:20px 24px 6px; break-inside:avoid}
+  .verdict .why{font-size:17px; line-height:1.65; font-weight:500; margin:0; max-width:none}
+  .two{display:grid; grid-template-columns:1fr 1fr; margin-top:18px; border-top:1px solid var(--rule)}
+  .two div{padding:12px 20px 14px 0}
+  .two div + div{padding-left:20px; border-left:1px solid var(--rule)}
+  .two b{display:block; font-size:12px; font-weight:600; color:var(--slate); margin-bottom:2px}
+
+  /* tables */
+  .scroll{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.55}
+  th{font-size:12px; font-weight:600; color:var(--slate); text-align:left; white-space:nowrap;
+    padding:0 14px 7px 0; border-bottom:1px solid var(--ink)}
+  td{padding:10px 14px 10px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+  th:last-child, td:last-child{padding-right:0}
+  tr{break-inside:avoid}
+  td.k{font-weight:700; white-space:nowrap}
+  td.n{white-space:nowrap}
+  td.r, th.r{text-align:right}
+  tr.weak td.k{color:var(--nogo)}
+
+  .pips{--n:3; --c:var(--ink); display:inline-block; width:70px; height:8px; margin-right:8px; vertical-align:baseline;
+    background:linear-gradient(to right, var(--c) calc(var(--n) * 20%), var(--rule) 0);
+    -webkit-mask:repeating-linear-gradient(to right, #000 0 12px, transparent 12px 14.5px);
+            mask:repeating-linear-gradient(to right, #000 0 12px, transparent 12px 14.5px)}
+  .pips.s1{--n:1; --c:var(--nogo)} .pips.s2{--n:2; --c:var(--nogo)} .pips.s3{--n:3} .pips.s4{--n:4} .pips.s5{--n:5}
+
+  .g{font-size:12px; font-weight:700; white-space:nowrap}
+  .g::before{content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:1px; border:1.5px solid currentColor}
+  .g.fact{color:var(--ink)} .g.fact::before{background:currentColor}
+  .g.est{color:var(--slate)} .g.est::before{background:linear-gradient(to right, currentColor 50%, transparent 0)}
+  .g.asm{color:var(--cond)}
+  .legend{display:flex; flex-wrap:wrap; gap:4px 18px; margin:10px 0 0; font-size:12px; color:var(--slate)}
+
+  .sub{font-size:13px; font-weight:700; margin:22px 0 8px; break-after:avoid}
+  .st{font-size:12px; font-weight:700; white-space:nowrap}
+  .st.done{color:var(--go)} .st.todo{color:var(--ink)} .st.ask{color:var(--cond)}
+  /* market size */
+  .formula{font-size:15px; font-weight:600; padding:12px 16px; background:var(--wash); border-left:3px solid var(--ink); margin:0 0 4px; max-width:none}
+  .formula small{display:block; font-size:12.5px; font-weight:400; color:var(--slate); margin-top:2px}
+  .cases{display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--rule); break-inside:avoid}
+  .cases div{padding:16px 20px 14px 0}
+  .cases div + div{padding-left:20px; border-left:1px solid var(--rule)}
+  .cases b{display:block; font-size:12px; font-weight:600; color:var(--slate)}
+  .cases strong{display:block; font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--slate)}
+  .cases .base strong{color:var(--ink)}
+  .cases span{display:block; font-size:13px; line-height:1.5; color:var(--slate)}
+
+  /* kill criteria */
+  .stop{border-left:3px solid var(--nogo); padding:2px 0 2px 18px}
+  .stop p:first-child{font-size:16px; font-weight:700}
+
+  /* sources */
+  .sources{margin:0; padding-left:1.6em; font-size:12.5px; line-height:1.6; color:var(--slate)}
+  .sources li{margin:3px 0; padding-left:2px}
+  .sources a{color:var(--ink); word-break:break-all}
+  a:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+
+  footer{margin-top:48px; padding-top:12px; border-top:1px solid var(--ink); font-size:12px; line-height:1.6; color:var(--faint)}
+
+  @media (max-width:720px){
+    .sheet{margin:0; padding:32px 20px}
+    h1{font-size:26px}
+    .head{flex-direction:column-reverse; gap:16px}
+    .stamp span{font-size:20px}
+    .basis{grid-template-columns:1fr 1fr; gap:12px 20px}
+    .two, .cases{grid-template-columns:1fr}
+    .two div + div, .cases div + div{padding-left:0; border-left:0; border-top:1px solid var(--rule)}
+    table{min-width:560px}
+  }
+  @page{size:A4; margin:16mm 15mm 15mm}
+  @media print{
+    body{background:none; font-size:10.5pt}
+    .sheet{max-width:none; margin:0; padding:0; border-top:0}
+    h1{font-size:24pt} section{margin-top:26pt}
+    a{color:inherit}
+  }
+</style>
+</head>
+<body class="v-cond">
+<div class="sheet">
+
+<header>
+  <div class="head">
+    <div>
+      <p class="kind">Business review</p>
+      <h1>[Item name: one line on what is sold to whom]</h1>
+    </div>
+    <div class="stamp" role="img" aria-label="Verdict: Conditional"><span>CONDITIONAL</span></div>
+  </div>
+  <dl class="basis">
+    <div><dt>Reviewed</dt><dd>[YYYY-MM-DD]</dd></div>
+    <div><dt>Goal</dt><dd>[e.g. side income while employed, $1,000/month]</dd></div>
+    <div><dt>Resources</dt><dd>[e.g. solo, 10 hours/week, no starting capital]</dd></div>
+    <div><dt>Assumptions made</dt><dd>[What was assumed because it could not be confirmed. "None" if none]</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2><i>1</i>Verdict</h2>
+  <div class="verdict">
+    <p class="why">[One paragraph of reasoning. In two or three sentences: what the weakest link is, and why that leads to this verdict.]</p>
+    <div class="two">
+      <div><b>Strongest evidence</b>[One sentence]</div>
+      <div><b>Biggest risk</b>[One sentence]</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><i>2</i>Scorecard</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Criterion</th><th>Score</th><th>Evidence</th><th>Grade</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Problem</td><td class="n"><span class="pips s4"></span>4</td><td>[One or two lines of evidence]<sup><a href="#s1">1</a></sup></td><td><span class="g fact">Fact</span></td></tr>
+      <tr><td class="k">Customer</td><td class="n"><span class="pips s3"></span>3</td><td>[Evidence]</td><td><span class="g est">Estimate</span></td></tr>
+      <tr><td class="k">Market size and growth</td><td class="n"><span class="pips s3"></span>3</td><td>[Evidence]</td><td><span class="g est">Estimate</span></td></tr>
+      <tr><td class="k">Timing</td><td class="n"><span class="pips s4"></span>4</td><td>[Evidence]</td><td><span class="g fact">Fact</span></td></tr>
+      <tr class="weak"><td class="k">Competition and differentiation</td><td class="n"><span class="pips s2"></span>2</td><td>[Evidence]<sup><a href="#s2">2</a></sup></td><td><span class="g fact">Fact</span></td></tr>
+      <tr><td class="k">Defensibility</td><td class="n"><span class="pips s3"></span>3</td><td>[Evidence]</td><td><span class="g asm">Assumption</span></td></tr>
+      <tr><td class="k">Revenue model</td><td class="n"><span class="pips s3"></span>3</td><td>[Evidence]</td><td><span class="g est">Estimate</span></td></tr>
+      <tr><td class="k">Unit economics</td><td class="n"><span class="pips s3"></span>3</td><td>[Evidence]</td><td><span class="g asm">Assumption</span></td></tr>
+      <tr class="weak"><td class="k">Distribution (GTM)</td><td class="n"><span class="pips s1"></span>1</td><td>[Evidence]</td><td><span class="g asm">Assumption</span></td></tr>
+      <tr><td class="k">Execution fit</td><td class="n"><span class="pips s5"></span>5</td><td>[Evidence]</td><td><span class="g fact">Fact</span></td></tr>
+      <tr><td class="k">Legal and constraints</td><td class="n"><span class="pips s3"></span>3</td><td>[Evidence. Flag anything that needs a professional to confirm]</td><td><span class="g asm">Assumption</span></td></tr>
+      <tr><td class="k">Risk and downside</td><td class="n"><span class="pips s4"></span>4</td><td>[Evidence]</td><td><span class="g est">Estimate</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend">
+    <span><span class="g fact">Fact</span> confirmed by a source</span>
+    <span><span class="g est">Estimate</span> a reasoned calculation</span>
+    <span><span class="g asm">Assumption</span> not yet tested</span>
+    <span>Red marks a score of 2 or below: a weak link that drives the verdict</span>
+  </div>
+</section>
+
+<section>
+  <h2><i>3</i>Competitive landscape</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Name</th><th>Type</th><th>Price</th><th>Scale signals</th><th>Strengths</th><th>Weaknesses and complaints</th></tr></thead>
+    <tbody>
+      <tr><td class="k">[Competitor A]<sup><a href="#s2">2</a></sup></td><td class="n">Direct</td><td>[Price]</td><td>[Revenue, funding, users, stars]</td><td>[Strengths]</td><td>[Weaknesses]</td></tr>
+      <tr><td class="k">[Competitor B]</td><td class="n">Indirect</td><td>[Price]</td><td>[Signals]</td><td>[Strengths]</td><td>[Weaknesses]</td></tr>
+      <tr><td class="k">[Open source or platform feature]</td><td class="n">Free alternative</td><td>Free</td><td>[Signals]</td><td>[Strengths]</td><td>[Weaknesses]</td></tr>
+      <tr><td class="k">[Spreadsheets, manual work, scripts]</td><td class="n">Status quo</td><td>None</td><td>[How common it is]</td><td>[Why people put up with it]</td><td>[Where it hurts]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>The gap.</b> [One paragraph: what competitors leave unserved, and whether that is a real opening or a sign of no demand.]</p>
+</section>
+
+<section>
+  <h2><i>4</i>Market size</h2>
+  <p class="formula">[Reachable customers] × [Conversion rate] × [Price per customer] × [Period] = [Result]
+    <small>[State the source or assumption behind each number here.]</small></p>
+  <div class="cases">
+    <div><b>Conservative</b><strong>[Amount]</strong><span>[Which assumptions]</span></div>
+    <div class="base"><b>Base</b><strong>[Amount]</strong><span>[Which assumptions]</span></div>
+    <div><b>Optimistic</b><strong>[Amount]</strong><span>[Which assumptions]</span></div>
+  </div>
+  <p class="note">Analyst figures, for reference only: [Research-firm number and source. "Could not verify" if none found.]</p>
+</section>
+
+<section>
+  <h2><i>5</i>Profitability</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Item</th><th class="r">Value</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Price hypothesis</td><td class="n r">[Amount/month]</td><td>[Comparable product pricing]</td></tr>
+      <tr><td class="k">Paying customers needed to hit the goal</td><td class="n r">[N]</td><td>[Calculation]</td></tr>
+      <tr><td class="k">Main costs</td><td class="n r">[Amount/month]</td><td>[Infrastructure, fees, support]</td></tr>
+      <tr><td class="k">Break-even</td><td class="n r">[N customers, N months]</td><td>[Calculation]</td></tr>
+      <tr><td class="k">Startup cost</td><td class="n r">[Amount]</td><td>[Money spent before first revenue: tools, registration, domain, etc.]</td></tr>
+      <tr><td class="k">Monthly fixed cost</td><td class="n r">[Amount/month]</td><td>[What goes out even with zero customers]</td></tr>
+      <tr><td class="k">Maximum loss</td><td class="n r">[Amount, time]</td><td>[The money and time you agree to spend before stopping]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">Twelve months on the base case</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>When</th><th class="r">Paying customers</th><th class="r">Monthly revenue</th><th class="r">Monthly cost</th><th class="r">Cumulative profit</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Month 3</td><td class="n r">[N]</td><td class="n r">[Amount]</td><td class="n r">[Amount]</td><td class="n r">[Amount]</td></tr>
+      <tr><td class="k">Month 6</td><td class="n r">[N]</td><td class="n r">[Amount]</td><td class="n r">[Amount]</td><td class="n r">[Amount]</td></tr>
+      <tr><td class="k">Month 12</td><td class="n r">[N]</td><td class="n r">[Amount]</td><td class="n r">[Amount]</td><td class="n r">[Amount]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>Sensitivity.</b> [The one variable that moves the result most, and what month 12 looks like if it comes in at half.]</p>
+</section>
+
+<section>
+  <h2><i>6</i>Riskiest assumptions and how to test them</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Assumption</th><th>Test</th><th>Pass if</th><th>Stop if</th></tr></thead>
+    <tbody>
+      <tr><td class="k" style="white-space:normal">[Assumption 1]</td><td>[An experiment that fits in 1 to 2 weeks, without code if possible]</td><td>[Number]</td><td>[Number]</td></tr>
+      <tr><td class="k" style="white-space:normal">[Assumption 2]</td><td>[Experiment]</td><td>[Number]</td><td>[Number]</td></tr>
+      <tr><td class="k" style="white-space:normal">[Assumption 3]</td><td>[Experiment]</td><td>[Number]</td><td>[Number]</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><i>7</i>Execution plan</h2>
+  <p><b>First version scope.</b> [Up to three things it does, and what is deliberately left out.]</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Period</th><th>Work</th><th>Done when</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Days 1 to 30</td><td>[Run the assumption tests, start the first version]</td><td>[A number or a deliverable]</td></tr>
+      <tr><td class="k">Days 31 to 60</td><td>[Release the first version, get first users]</td><td>[A number or a deliverable]</td></tr>
+      <tr><td class="k">Days 61 to 90</td><td>[First paid conversion, iterate]</td><td>[A number or a deliverable]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>Getting the first customers.</b> [Which channel, what you do each week and how much of it, how many customers it should bring.]</p>
+  <p><b>Metrics to watch.</b> [Three at most. Current value and 90-day target for each.]</p>
+  <p class="note">Based on [N] hours a week. [What you cannot do alone and how the gap is covered: contractor, tool, or cut.]</p>
+</section>
+
+<section>
+  <h2><i>8</i>Operating readiness</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Area</th><th>What is needed</th><th>Status</th><th>Confirm with</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Entity and filings</td><td>[Business form and registration, licences or filings the sector requires]</td><td><span class="st todo">To do</span></td><td>[Authority, accountant]</td></tr>
+      <tr><td class="k">Employment and IP</td><td>[Side-business and invention clauses in the employment contract, trademark and domain, open-source licences]</td><td><span class="st ask">Needs checking</span></td><td>[Employer policy, lawyer]</td></tr>
+      <tr><td class="k">Payments and tax</td><td>[Payment method and fees, sales tax or VAT, income tax, invoicing]</td><td><span class="st todo">To do</span></td><td>[Payment provider, accountant]</td></tr>
+      <tr><td class="k">Terms and privacy</td><td>[Terms of service, refund policy, privacy policy]</td><td><span class="st todo">To do</span></td><td>[Applicable law, professional]</td></tr>
+      <tr><td class="k">Operations</td><td>[Support channel, incident response, backups, conflicts with day-job hours]</td><td><span class="st done">Ready</span></td><td>[You]</td></tr>
+      <tr><td class="k">Dependencies</td><td>[Platform policies, any single API or supplier you rely on and the fallback]</td><td><span class="st ask">Needs checking</span></td><td>[Platform terms]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">These items vary by country and sector. They are based on official guidance at the time of research; legal and tax calls need a professional to confirm.</p>
+</section>
+
+<section>
+  <h2><i>9</i>Risks</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Response</th></tr></thead>
+    <tbody>
+      <tr><td class="k" style="white-space:normal">[Risk 1]</td><td class="n">[High | Medium | Low]</td><td class="n">[High | Medium | Low]</td><td>[How to reduce it ahead of time, and what to do if it happens]</td></tr>
+      <tr><td class="k" style="white-space:normal">[Risk 2]</td><td class="n">[Likelihood]</td><td class="n">[Impact]</td><td>[Response]</td></tr>
+      <tr><td class="k" style="white-space:normal">[Risk 3]</td><td class="n">[Likelihood]</td><td class="n">[Impact]</td><td>[Response]</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><i>10</i>Kill criteria</h2>
+  <div class="stop">
+    <p>[If X has not happened within N weeks, stop.]</p>
+    <p>[For a no-go: a variant that could work, if there is one.]</p>
+  </div>
+</section>
+
+<section>
+  <h2><i>11</i>Sources</h2>
+  <ol class="sources">
+    <li id="s1">[Title], <a href="https://example.com">https://example.com</a> (checked [YYYY-MM-DD])</li>
+    <li id="s2">[Title], <a href="https://example.com">https://example.com</a> (checked [YYYY-MM-DD])</li>
+  </ol>
+</section>
+
+<footer>This review is based on public sources and is not investment, legal or tax advice. "Could not verify" means no source was found.</footer>
+
+</div>
+</body>
+</html>
